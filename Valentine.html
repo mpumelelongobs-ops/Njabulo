@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Makwande 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #ff4b6e;
+}
+
+p {
+  color: #555;
+  font-size: 1.1em;
+}
+
+.emoji {
+  font-size: 2em;
+  margin: 10px 0;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-size: 1em;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff4b6e;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Makwande 💘</h1>
+
+  <p>
+    I’ve been holding this in my heart for a while…  
+    and today I just want to be brave 🥹✨
+  </p>
+
+  <p>
+    You make my days softer, my laughs louder,  
+    and my heart happier 💓
+  </p>
+
+  <div class="emoji">🌹🥰💌💖✨</div>
+
+  <h2>Will you be my Valentine? 💕</h2>
+
+  <button class="yes" onclick="yesClicked()">YES 💘</button>
+  <button class="no" onclick="moveNo()">Hmm… 😅</button>
+</div>
+
+<script>
+function yesClicked() {
+  alert("YAY!! 💖🥰 You just made my heart so happy 😍");
+  for (let i = 0; i < 30; i++) {
+    createHeart();
+  }
+}
+
+function moveNo() {
+  alert("Hey hey 😌 that button is shy!");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "-20px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+</script>
+
+</body>
+</html>
